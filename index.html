@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Trilho Fisioterapia e Movimento | Volte a fazer o que a dor interrompeu</title>
+<meta name="description" content="Fisioterapia para quem está com dor ou saindo de lesão e cirurgia. Escolha aonde quer chegar, monte o seu percurso e agende a avaliação pelo WhatsApp.">
+<meta name="theme-color" content="#BFE0F5">
+<link rel="canonical" href="https://agencia-nex.github.io/trilho-fisioterapia/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Trilho Fisioterapia e Movimento">
+<meta property="og:description" content="Volte a fazer o que a dor interrompeu. Monte o seu percurso e agende a avaliação.">
+<meta property="og:url" content="https://agencia-nex.github.io/trilho-fisioterapia/">
+<meta property="og:image" content="https://agencia-nex.github.io/trilho-fisioterapia/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310243E'/%3E%3Crect x='17' y='18' width='30' height='28' rx='14' fill='none' stroke='%23FF5B2E' stroke-width='13'/%3E%3Crect x='17' y='18' width='30' height='28' rx='14' fill='none' stroke='%23FFF8EA' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--ceu:#BFE0F5;--pista:#FF5B2E;--noite:#10243E;--creme:#FFF8EA;--placa:#FFD23F;--pad:clamp(24px,5.4vw,96px);--rota:16px;--mola:cubic-bezier(.2,1.3,.4,1);--sai:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 Onest,system-ui,sans-serif;color:var(--noite);background:var(--ceu);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{list-style:none;padding:0}
+h1,h2,h3,.gorda{font-family:"Bricolage Grotesque",Onest,sans-serif;font-weight:800;font-variation-settings:"opsz" 34;line-height:.94;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,104px)}
+section{position:relative}
+section>:not(.rota){position:relative;z-index:1}
+[id]{scroll-margin-top:24px}
+:focus-visible{outline:4px solid var(--noite);outline-offset:3px;border-radius:10px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pular{position:fixed;left:16px;top:-80px;z-index:99;background:var(--placa);padding:14px 20px;border-radius:12px;font-weight:700}
+.pular:focus{top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:14px 28px;border-radius:16px;background:var(--pista);color:var(--noite);font-weight:700;font-size:19px;line-height:1.15;text-decoration:none;box-shadow:0 5px 0 var(--noite);border:2px solid var(--noite);transition:transform .18s var(--sai)}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn:active{transform:translateY(4px)}
+.btn:focus-visible{border-radius:16px}
+.btn svg{width:24px;height:24px;flex:none}
+.placa{display:inline-block;background:var(--placa);border:2px solid var(--noite);border-radius:10px;padding:7px 14px;font-weight:700;font-size:16px;line-height:1.2;color:var(--noite)}
+.rota{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.rota path{fill:none;stroke:var(--pista);stroke-width:var(--rota)}
+
+/* topo */
+.topo{position:fixed;z-index:50;inset:0 0 auto;padding:30px calc(var(--pad) - 8px) 0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;transition:transform .35s var(--sai)}
+.topo>*{pointer-events:auto}
+.topo.some:not(:focus-within){transform:translateY(-120%)}
+.logo{font:800 34px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;text-decoration:none;background:var(--creme);border-radius:14px;min-height:52px;padding:0 16px 5px;display:flex;align-items:center}
+.logo svg{width:.61em;height:.58em;margin:.23em 0 0 .04em}
+.nav{display:flex;background:var(--creme);border-radius:14px;padding:4px;align-items:center}
+.nav a{min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:11px;text-decoration:none;font-weight:600;font-size:16px;transition:background .2s}
+.nav a:hover{background:var(--ceu)}
+.nav .ag{background:var(--noite);color:var(--creme)}
+.nav .ag:hover{background:var(--pista);color:var(--noite)}
+.abre{display:none}
+
+/* hero */
+.hero{padding:14px 14px 0}
+.quadro{position:relative;height:calc(100svh - 28px);min-height:600px;max-height:1150px;border-radius:36px;overflow:hidden;background:#8fb4e2;isolation:isolate}
+.foto,.foto img{position:absolute;inset:0;width:100%;height:100%}
+.foto img{object-fit:cover;object-position:50% 100%}
+.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,rgba(191,224,245,.62),rgba(191,224,245,.25) 38%,transparent 52%)}
+.hero h1{position:absolute;z-index:2;left:calc(var(--pad) - 14px);top:clamp(96px,12.5vh,140px);font-size:min(8.5vw,13.8vh,160px);line-height:.88;letter-spacing:-.04em}
+.hero h1 span{display:block;overflow:hidden;padding:.06em .08em .2em 0;margin-bottom:-.26em}
+.hero h1 i{display:block;font-style:normal}
+.convite{position:absolute;z-index:3;left:calc(var(--pad) - 14px);bottom:36px;width:min(440px,42%);background:var(--creme);border-radius:24px;padding:24px 26px 30px}
+.convite p{font-size:20px;line-height:1.35;margin-bottom:20px;text-wrap:pretty}
+.convite .btn{width:100%}
+.km0{position:absolute;z-index:3;left:0;top:0;white-space:nowrap}
+.km0 .placa{transform:rotate(-5deg);font-size:18px}
+#concept{position:absolute;z-index:4;right:22px;bottom:20px;display:flex;align-items:center;background:var(--noite);color:var(--creme);font-size:13px;border-radius:12px;padding-left:14px}
+#concept button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer}
+#concept :focus-visible{outline-color:currentColor;outline-offset:-4px}
+#concept[hidden]{display:none}
+.js .hero h1 i{animation:sobe .95s var(--sai) both;animation-delay:calc(.12s + var(--i)*.1s)}
+.js .convite{animation:entra .7s .6s var(--sai) both}
+.js .km0 .placa{animation:pop .5s 1.5s var(--mola) both}
+.js .quadro>.rota{z-index:1;animation:tracar 1.1s .7s cubic-bezier(.5,0,.3,1) both}
+@keyframes sobe{from{transform:translateY(120%)}}
+@keyframes entra{from{transform:translateY(40px);opacity:0}}
+@keyframes pop{from{transform:rotate(14deg) scale(0)}}
+@keyframes tracar{from{clip-path:inset(0 -20px 100% -20px)}to{clip-path:inset(0 -20px -40px -20px)}}
+
+/* reconhecimento */
+.falta{padding:130px var(--pad) 150px}
+.falta h2{width:56%}
+.falta .sub{font-size:21px;max-width:25em;margin-top:24px;width:50%}
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,32px);margin-top:84px}
+.numeros a{position:relative;display:block;background:var(--creme);border-radius:18px;padding:42px 20px 28px;text-align:center;text-decoration:none;transform:rotate(var(--r));transition:transform .4s var(--mola),background .2s;transform-origin:50% 0}
+.numeros li:nth-child(1){--r:-4deg}.numeros li:nth-child(2){--r:2.5deg;translate:0 26px}.numeros li:nth-child(3){--r:-2deg;translate:0 -8px}.numeros li:nth-child(4){--r:4deg;translate:0 18px}
+.numeros a:before,.numeros a:after{content:"";position:absolute;top:15px;width:13px;height:13px;border-radius:50%;background:var(--noite)}
+.numeros a:before{left:18px}.numeros a:after{right:18px}
+.numeros b{display:block;font-size:clamp(60px,7.3vw,122px);line-height:.95;white-space:nowrap}
+.numeros span{display:block;font-weight:600;font-size:18px;line-height:1.25;margin-top:14px;text-wrap:balance}
+.numeros a:hover,.numeros a:focus-visible{transform:rotate(0) translateY(-8px);background:var(--placa)}
+
+/* percurso */
+.mapa-sec{margin:0 14px;background:var(--noite);color:var(--creme);border-radius:36px;padding:64px calc(var(--pad) - 14px) 56px}
+.mapa-sec :focus-visible{outline-color:var(--placa)}
+.mesa{display:grid;grid-template-columns:minmax(300px,4fr) 8fr;gap:24px clamp(28px,3.4vw,60px);max-width:1500px;margin:auto}
+.mesa h2{font-size:clamp(44px,4.7vw,80px);margin-bottom:28px}
+fieldset{border:0;padding:0;min-width:0;margin-bottom:24px}
+legend{font-weight:600;font-size:18px;padding:0;margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.ops span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid #6f86a3;font-weight:600;font-size:16px;transition:background .2s,color .2s,transform .3s var(--mola)}
+.ops label:hover span{border-color:var(--creme)}
+.ops :checked+span{background:var(--c);border-color:var(--c);color:var(--noite);transform:rotate(-2deg)}
+.ops :focus-visible+span{outline:4px solid var(--creme);outline-offset:3px}
+.cheg{--c:var(--placa)}.larg{--c:var(--ceu)}
+.mapa{position:relative;border-radius:24px;overflow:hidden;background:var(--ceu);height:clamp(380px,52vh,600px)}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.etq{position:absolute;left:0;top:0;white-space:nowrap}
+.etq .placa{transform:rotate(-4deg)}
+.etq.ini .placa{background:var(--creme);transform:rotate(3deg)}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;grid-column:2}
+.pts button{display:flex;align-items:center;gap:10px;min-height:44px;width:100%;background:none;border:0;color:inherit;font:700 18px/1.1 Onest,sans-serif;text-align:left;cursor:pointer;padding:0}
+.pts i{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #6f86a3;display:grid;place-items:center;font-style:normal;font-size:15px;transition:background .25s,color .25s,transform .4s var(--mola)}
+.pts li.foi i{background:var(--creme);border-color:var(--creme);color:var(--noite)}
+.pts li.ja i{background:var(--pista);border-color:var(--pista);color:var(--noite);transform:scale(1.18)}
+.pts p{font-size:16px;line-height:1.4;margin-top:6px;color:#d5e0ea;min-height:5.6em}
+.pts li.ja p{color:var(--creme)}
+.acao{grid-column:1;grid-row:2;align-self:start}
+.mapa-sec .btn{border-color:var(--pista);box-shadow:0 5px 0 #a8330f;width:100%}
+.acao small{display:block;font-size:14px;line-height:1.4;color:#d5e0ea;margin-top:18px}
+
+/* cuidados */
+.cuidados{padding:130px var(--pad) 120px}
+.cuidados h2{width:56%;margin-bottom:64px}
+.pilha li{position:sticky;top:calc(max(24px,(100vh - 640px)/2 - 30px) + var(--i)*18px);margin-bottom:56px}
+.pilha li:last-child{margin-bottom:0}
+.carta{background:var(--b);color:var(--t,var(--noite));border-radius:32px;height:min(600px,78vh);min-height:430px;display:grid;grid-template-columns:1.08fr 1fr;overflow:hidden;transform:rotate(var(--r,0deg));max-width:1500px;margin:auto}
+.carta>div{padding:clamp(28px,4vw,64px);display:flex;flex-direction:column}
+.carta h3{font-size:clamp(42px,5.6vw,92px)}
+.carta p{font-size:clamp(19px,1.7vw,25px);line-height:1.35;max-width:21em;margin-top:22px;text-wrap:pretty}
+.carta a{margin-top:auto;align-self:start;font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:6px;text-decoration-thickness:2px}
+.carta a:hover{text-decoration-thickness:5px}
+.carta :focus-visible{outline-color:currentColor}
+.carta img{width:calc(100% - 20px);height:calc(100% - 40px);margin:20px 20px 20px 0;object-fit:cover;border-radius:var(--f,20px);min-height:0}
+
+/* primeira visita */
+.visita{padding:120px var(--pad)}
+.visita h2{width:52%;position:absolute;left:var(--pad);top:120px}
+.degraus{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,52px);max-width:1500px;margin:0 auto}
+.degraus li{margin-top:calc((3 - var(--i))*86px + 110px);padding-top:48px;position:relative}
+.degraus .placa{position:absolute;top:-58px;left:0;transform:rotate(var(--r))}
+.degraus .placa:after{content:"";position:absolute;left:50%;top:100%;width:4px;height:26px;background:var(--noite)}
+.degraus h3{font-size:clamp(28px,2.5vw,40px);line-height:1;margin-bottom:12px}
+.degraus p{max-width:17em;text-wrap:pretty}
+
+/* regulamento */
+.regras{background:var(--pista);padding:110px var(--pad) 120px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,110px);align-items:center}
+.regras .rota path{stroke:var(--placa)}
+.regras h2{margin-bottom:40px}
+.regras li{font-size:clamp(20px,1.75vw,26px);line-height:1.3;padding:20px 0;border-top:3px solid var(--noite);font-weight:500;text-wrap:pretty;max-width:26em}
+.regras figure{transform:rotate(2deg)}
+.regras img{border-radius:28px;width:100%;height:min(640px,74vh);object-fit:cover;object-position:34% 50%}
+
+/* dúvidas */
+.duvidas{background:var(--creme);padding:120px var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,90px)}
+details{border-bottom:3px solid var(--noite)}
+summary{font-size:clamp(20px,1.9vw,28px);font-weight:600;line-height:1.2;padding:24px 56px 24px 0;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:before,summary:after{content:"";position:absolute;right:6px;top:50%;width:26px;height:5px;margin-top:-2px;background:var(--pista);border-radius:3px;transition:transform .3s var(--sai)}
+summary:after{transform:rotate(90deg)}
+details[open] summary:after{transform:rotate(0)}
+details p{padding:0 40px 28px 0;max-width:36em}
+
+/* chegada */
+.chegada{background:var(--placa);padding:120px var(--pad) 0;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;overflow:hidden}
+.chegada .txt{padding-bottom:170px}
+.chegada h2{font-size:clamp(54px,9vw,156px);line-height:.86}
+.chegada p{text-wrap:balance;font-size:21px;margin:30px 0 28px;max-width:24em}
+.chegada .btn{min-height:72px;font-size:22px;padding:16px 34px}
+.chegada img{align-self:end;width:100%;max-width:470px;justify-self:end;height:min(680px,80vh);object-fit:cover;object-position:60% 100%;border-radius:240px 240px 0 0}
+.xadrez{height:56px;background:conic-gradient(var(--noite) 25%,var(--creme) 0 50%,var(--noite) 0 75%,var(--creme) 0) 0 0/56px 56px}
+footer{background:var(--noite);color:var(--creme);padding:36px var(--pad) 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:15px;flex-wrap:wrap}
+footer .logo{background:none;padding:0;font-size:44px}
+footer :focus-visible{outline-color:var(--placa)}
+.zap{display:none}
+
+@media(max-width:1180px) and (min-width:861px){
+ .mesa{grid-template-columns:300px 1fr}.pts{grid-template-columns:1fr 1fr}.pts p{min-height:4.2em}
+ .nav a{padding:0 11px;font-size:15px}.ops span{padding:8px 11px;font-size:15px}.mesa h2{margin-bottom:20px}.mapa{height:380px}
+}
+@media(max-width:860px){
+ :root{--rota:10px}
+ body{font-size:17px}
+ h2{font-size:clamp(44px,12.4vw,84px)}
+ .topo{padding:20px 24px 0}
+ .logo{font-size:30px;min-height:48px}
+ .abre{display:flex;align-items:center;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--noite);color:var(--creme);font:600 16px Onest,sans-serif;cursor:pointer}
+ html:not(.js) .abre{display:none}
+ .nav{position:absolute;right:24px;top:76px;flex-direction:column;align-items:stretch;width:240px;padding:8px;transform-origin:100% 0;transition:transform .25s var(--sai),opacity .2s;border:2px solid var(--noite)}
+ html:not(.js) .nav{display:none}
+ .js .nav[inert]{transform:scale(.8);opacity:0;pointer-events:none;visibility:hidden}
+ .nav a{min-height:50px;font-size:18px}
+ .hero{padding:10px 10px 0}
+ .quadro{border-radius:28px;height:calc(100svh - 20px);min-height:590px;max-height:900px;background:var(--creme)}
+ .foto{height:calc(100% - 150px)}
+ .foto img{object-position:50% 84%}
+ .hero h1{left:16px;top:84px;font-size:min(14.6vw,9.6vh,112px)}
+ .convite{left:0;right:0;bottom:0;width:auto;border-radius:26px 26px 0 0;padding:20px 18px 12px}
+ .convite p{font-size:17px;margin-bottom:14px}
+ #concept{position:static;background:none;color:var(--noite);justify-content:center;margin-top:8px;padding:0}
+ .km0 .placa{font-size:15px;padding:5px 10px}
+ .falta{padding:84px 24px 100px}
+ .falta h2,.falta .sub{width:auto}
+ .falta .sub{font-size:18px;margin-top:18px}
+ .numeros{grid-template-columns:1fr 1fr;gap:30px 16px;margin-top:64px}
+ .numeros a{padding:36px 10px 20px;border-radius:16px}
+ .numeros b{font-size:clamp(50px,15.5vw,120px)}
+ .numeros span{font-size:16px}
+ .numeros li:nth-child(n){translate:none}
+ .mapa-sec{margin:0 10px;border-radius:28px;padding:48px 16px 40px}
+ .mesa{display:flex;flex-direction:column;gap:20px}
+ .mesa h2{font-size:clamp(44px,12.4vw,84px);margin-bottom:22px}
+ fieldset{margin-bottom:18px}
+ fieldset:last-child{margin-bottom:0}
+ .ops span{padding:8px 13px}
+ .mapa{height:clamp(300px,44svh,420px);margin:0 -6px;flex:none}
+ .etq .placa{font-size:14px;padding:5px 10px}
+ .acao{align-self:stretch}
+ .pts{display:block}
+ .pts li{border-bottom:1px solid #3c5270}
+ .pts button{min-height:50px}
+ .pts p{display:none;margin:0;padding:0 0 14px 42px;min-height:82px}
+ .pts li.ja p{display:block}
+ .cuidados{padding:96px 24px 96px}
+ .cuidados h2{width:auto;margin-bottom:36px}
+ .pilha li{top:calc(20px + var(--i)*12px);margin-bottom:28px}
+ .carta{grid-template-columns:1fr;grid-template-rows:1fr auto;height:min(500px,84svh);border-radius:26px}
+ .carta>div{padding:26px 22px 8px}
+ .carta h3{font-size:clamp(38px,11vw,72px)}
+ .carta p{font-size:17px;margin-top:12px}
+ .carta img{width:calc(100% - 24px);height:clamp(130px,25svh,210px);margin:6px 12px 12px;object-position:50% 60%}
+ .visita{padding:20px 24px 96px}
+ .visita h2{position:relative;left:0;top:0;width:auto;padding-left:18px}
+ .degraus{display:block;margin-top:40px}
+ .degraus li{margin:0;padding:0 0 38px 18px}
+ .degraus li:last-child{padding-bottom:0}
+ .degraus .placa{position:relative;top:0;margin-bottom:14px}
+ .degraus .placa:after{left:auto;right:100%;top:50%;width:26px;height:4px}
+ .degraus h3{font-size:30px;margin-bottom:8px}
+ .regras{grid-template-columns:1fr;padding:84px 24px 90px}
+ .regras figure{order:-1}
+ .regras img{height:340px}
+ .regras h2{margin-bottom:26px}
+ .duvidas{grid-template-columns:1fr;padding:90px 24px}
+ .chegada{grid-template-columns:1fr;padding:84px 24px 0;gap:0}
+ .chegada h2{font-size:clamp(50px,15vw,120px)}
+ .chegada .txt{padding-bottom:64px}
+ .chegada .btn{width:100%;font-size:20px;padding:16px}
+ .chegada img{justify-self:center;width:72%;height:350px;object-position:50% 100%}
+ .xadrez{height:40px;background-size:40px 40px}
+ footer{padding-bottom:40px}
+ .zap{display:grid;place-items:center;position:fixed;right:14px;bottom:14px;width:54px;height:54px;border-radius:17px;background:var(--pista);border:2px solid var(--noite);z-index:40;transition:transform .3s var(--mola),visibility .3s}
+ .zap svg{width:28px;height:28px}
+ .js .zap:not(.on){transform:scale(0);visibility:hidden}
+}
+@media(max-width:860px) and (min-width:601px){.foto img{object-position:62% 100%}.hero h1{font-size:min(12.4vw,9.4vh)}.convite .btn,.chegada .btn,.mapa-sec .btn{max-width:440px}.regras li{max-width:none}.carta img{height:280px}.carta{height:560px}#concept{justify-content:flex-start}}
+@media(max-width:600px) and (max-height:720px){.foto img{object-position:50% 30%}.hero h1{top:78px}}
+@media(min-width:861px) and (min-aspect-ratio:17/10){.hero h1{font-size:min(8.5vw,12.4vh,160px);top:clamp(94px,11vh,130px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 21l1.500-4.700A9 9 0 1 1 7.900 19.700Z"/><path fill="currentColor" d="M9.200 7.300c-.3-.6-.6-.6-.9-.6-.8 0-1.700.9-1.700 2.200 0 2.700 4.100 7.200 7.700 7.200 1.500 0 2.700-.9 2.700-2.200 0-.3 0-.5-.3-.6l-2-1c-.3-.1-.5-.1-.7.2l-.8 1c-.2.2-.4.200-.6.1-1.500-.6-2.700-1.700-3.400-3-.1-.2-.1-.4.1-.6l.6-.8c.1-.2.2-.3.1-.6Z"/></symbol>
+<symbol id="o" viewBox="0 0 44 42"><rect x="7" y="7" width="30" height="28" rx="14" fill="none" stroke="#FF5B2E" stroke-width="13"/><rect x="7" y="7" width="30" height="28" rx="14" fill="none" stroke="#FFF8EA" stroke-width="2"/></symbol></svg>
+
+<header class="topo">
+ <a class="logo" href="#inicio" aria-label="Trilho, voltar ao início"><span aria-hidden="true">trilh</span><svg aria-hidden="true"><use href="#o"/></svg></a>
+ <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+ <nav class="nav" id="menu" aria-label="Principal">
+  <a href="#percurso">Seu percurso</a><a href="#cuidados">O que tratamos</a><a href="#primeira-visita">Primeira visita</a><a href="#duvidas">Dúvidas</a>
+  <a class="ag" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Trilho%20Fisioterapia%20e%20Movimento%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="menu">Agendar avaliação<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+ </nav>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="inicio">
+ <div class="quadro">
+  <div class="foto"><picture><source media="(max-width:600px)" srcset="img/corrida-estrada-celular.webp" width="860" height="1538"><img src="img/corrida-estrada.webp" width="1600" height="988" alt="Homem correndo, de costas, por uma estrada de terra sob o céu azul" fetchpriority="high"></picture></div>
+  <h1><span style="--i:0"><i>Volte a fazer </i></span><span style="--i:1"><i>o que a dor </i></span><span style="--i:2"><i>interrompeu</i></span></h1>
+  <div class="convite">
+   <p>Fisioterapia para quem sente dor ou está saindo de uma lesão ou cirurgia.</p>
+   <a class="btn" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Trilho%20Fisioterapia%20e%20Movimento%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="hero"><svg aria-hidden="true"><use href="#wa"/></svg>Agendar avaliação<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+  </div>
+  <div class="km0" aria-hidden="true" hidden><span class="placa">km 0: você está aqui</span></div>
+  <div id="concept"><span>Projeto conceitual · feito pela Nex</span><button type="button" aria-label="Fechar aviso de projeto conceitual">×</button></div>
+ </div>
+</section>
+
+<section class="falta" id="reconhecimento">
+ <h2>Do que você sente falta?</h2>
+ <p class="sub">A dor vai cancelando a semana aos poucos. Escolha o seu número de peito: a conversa começa por ele.</p>
+ <ul class="numeros">
+  <li><a href="#percurso" data-chegada="correr"><b class="gorda">5 km</b><span>correr no parque sem mancar depois</span></a></li>
+  <li><a href="#percurso" data-chegada="neto"><b class="gorda">Colo</b><span>levantar o neto sem pensar nas costas</span></a></li>
+  <li><a href="#percurso" data-chegada="pelada"><b class="gorda">Gol</b><span>jogar domingo e trabalhar na segunda</span></a></li>
+  <li><a href="#percurso" data-chegada="dormir"><b class="gorda">Zzz</b><span>virar na cama sem acordar de dor</span></a></li>
+ </ul>
+</section>
+
+<section class="mapa-sec" id="percurso">
+ <div class="mesa">
+  <div class="esc">
+   <h2>Monte o seu percurso</h2>
+   <fieldset class="cheg"><legend>Aonde você quer chegar?</legend><div class="ops">
+    <label><input type="radio" name="chegada" value="correr" checked><span>Correr 5 km</span></label>
+    <label><input type="radio" name="chegada" value="neto"><span>Brincar com o neto</span></label>
+    <label><input type="radio" name="chegada" value="pelada"><span>Voltar à pelada</span></label>
+    <label><input type="radio" name="chegada" value="dormir"><span>Dormir sem dor</span></label></div></fieldset>
+   <fieldset class="larg"><legend>De onde você sai?</legend><div class="ops">
+    <label><input type="radio" name="largada" value="coluna"><span>Coluna</span></label>
+    <label><input type="radio" name="largada" value="joelho" checked><span>Joelho</span></label>
+    <label><input type="radio" name="largada" value="ombro"><span>Ombro</span></label>
+    <label><input type="radio" name="largada" value="cirurgia"><span>Pós-cirurgia</span></label>
+    <label><input type="radio" name="largada" value="outro"><span>Outro</span></label></div></fieldset>
+  </div>
+  <div class="mapa" aria-hidden="true">
+   <svg><g id="curvas"></g><path id="r-base" fill="none" stroke="#FFF8EA" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path id="r-pont" fill="none" stroke="#10243E" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><path id="r-feita" fill="none" stroke="#FF5B2E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g id="paradas"></g>
+   <g id="bandeira"><path d="M0 0V-46" stroke="#10243E" stroke-width="5" stroke-linecap="round"/><path d="M2-45h32l-9 11 9 11H2Z" fill="#FF5B2E" stroke="#10243E" stroke-width="2.500" stroke-linejoin="round"/></g>
+   <g id="corredor"><circle r="21" fill="#FFD23F" stroke="#10243E" stroke-width="3"/><circle cx="4" cy="-10" r="3.400" fill="#10243E"/><path d="M2-5-2 3 4 6 3 12M-2 3-5 8-11 7M2-5 7-1 11-3M2-5-5-4-8 0" fill="none" stroke="#10243E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+   <div class="etq ini"><span class="placa"></span></div><div class="etq fim"><span class="placa"></span></div>
+  </div>
+  <ol class="pts">
+   <li><button type="button"><i>1</i>Avaliação</button><p>Vemos seu passo, seu agachamento e como você desce um degrau.</p></li>
+   <li><button type="button"><i>2</i>Alívio</button><p>Carga na medida e exercícios que o joelho tolera bem.</p></li>
+   <li><button type="button"><i>3</i>Força</button><p>Panturrilha, coxa e quadril, para aguentar passada após passada.</p></li>
+   <li class="ja"><button type="button"><i>4</i>Retorno</button><p>Caminhada e corrida intercaladas, aumentando conforme o corpo responde.</p></li>
+  </ol>
+  <div class="acao">
+   <a class="btn" id="enviar" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Trilho%20Fisioterapia%20e%20Movimento%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio.%20No%20meu%20site%2C%20o%20pedido%20do%20cliente%20chegaria%20assim%3A%20%E2%80%9COl%C3%A1%2C%20Trilho%21%20Quero%20voltar%20a%20correr%205%20km.%20Meu%20ponto%20de%20partida%20%C3%A9%20o%20joelho.%20Podemos%20agendar%20uma%20avalia%C3%A7%C3%A3o%3F%E2%80%9D" target="_blank" rel="noopener" data-nex-label="percurso"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar meu percurso<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
+   <small>O mapa só orienta a conversa.<br>O plano e o ritmo saem da avaliação.</small>
+  </div>
+ </div>
+ <p class="sr" aria-live="polite" id="aviso"></p>
+</section>
+
+<section class="cuidados" id="cuidados">
+ <h2>Cada corpo larga de um lugar</h2>
+ <ul class="pilha">
+  <li style="--i:0"><article class="carta" style="--b:var(--placa);--r:-1deg;--f:20px 160px 160px 20px"><div><h3>Dor na coluna</h3><p>Para quem levanta da cadeira em etapas. Movimento e rotina para o seu dia caber nas costas.</p><a href="#percurso" data-largada="coluna">Sair da coluna no mapa</a></div><img src="img/exercicio-no-solo.webp" width="1000" height="666" loading="lazy" alt="Mulher fazendo exercício abdominal deitada em um colchonete"></article></li>
+  <li style="--i:1"><article class="carta" style="--b:var(--noite);--t:var(--creme);--r:.8deg;--f:160px 20px 20px 160px"><div><h3>Depois da cirurgia</h3><p>Do primeiro passo ao primeiro lance de escada, seguindo o que o seu cirurgião liberou.</p><a href="#percurso" data-largada="cirurgia">Sair da cirurgia no mapa</a></div><img src="img/subindo-escada.webp" width="1000" height="1212" loading="lazy" alt="Pés com tênis laranja subindo uma escada de concreto"></article></li>
+  <li style="--i:2"><article class="carta" style="--b:var(--pista);--r:-.7deg;--f:20px 160px 20px 160px"><div><h3>Volta ao esporte</h3><p>Entre não sentir dor e estar pronto para jogar existe um treino. Ele acontece aqui.</p><a href="#percurso" data-chegada="pelada">Ver o caminho até a pelada</a></div><img src="img/largada-na-pista.webp" width="1000" height="706" loading="lazy" alt="Atleta agachado na linha de largada de uma pista de atletismo"></article></li>
+  <li style="--i:3"><article class="carta" style="--b:var(--creme);--r:.6deg;--f:160px 160px 20px 20px"><div><h3>Fôlego para a idade</h3><p>Força e equilíbrio para carregar a compra, viajar e sentar no chão com as crianças.</p><a href="#percurso" data-chegada="neto">Ver o caminho até o neto</a></div><img src="img/caminhada-na-montanha.webp" width="1000" height="909" loading="lazy" alt="Duas pessoas de mochila caminhando por uma trilha na montanha"></article></li>
+ </ul>
+</section>
+
+<section class="visita" id="primeira-visita">
+ <h2>A primeira visita, passo a passo</h2>
+ <ol class="degraus">
+  <li style="--i:0;--r:-4deg"><span class="placa">Em casa</span><h3>Você chama</h3><p>Conta onde dói e o que quer voltar a fazer. Combinamos o horário.</p></li>
+  <li style="--i:1;--r:3deg"><span class="placa">Na chegada</span><h3>A gente escuta</h3><p>Sua história vem antes da maca. Se tiver exames, traga.</p></li>
+  <li style="--i:2;--r:-3deg"><span class="placa">Na sala</span><h3>Você se move</h3><p>Testes simples, no seu limite. Incomodou, paramos.</p></li>
+  <li style="--i:3;--r:4deg"><span class="placa">Na saída</span><h3>Você entende</h3><p>Sai sabendo o que encontramos e qual é o próximo passo.</p></li>
+ </ol>
+</section>
+
+<section class="regras" id="compromissos">
+ <div><h2>Regulamento da casa</h2>
+ <ul><li>Nenhum exercício sem explicação. Pergunte o porquê de todos.</li><li>Primeiro a avaliação, depois a conversa sobre quantas sessões.</li><li>Se o caso pedir médico, você ouve isso da gente no mesmo dia.</li></ul></div>
+ <figure><img src="img/exercicio-acompanhado.webp" width="1600" height="1066" loading="lazy" alt="Mulher orientando um homem durante uma flexão de braço com apoio"></figure>
+</section>
+
+<section class="duvidas" id="duvidas">
+ <h2>Antes de largar</h2>
+ <div>
+  <details open><summary>Preciso de pedido médico?</summary><p>Para a avaliação, não. Se você operou há pouco tempo, traga o relatório e as orientações do cirurgião.</p></details>
+  <details><summary>Vai doer?</summary><p>Algum desconforto pode aparecer, e combinamos antes até onde ir. Você avisa, a gente ajusta na hora.</p></details>
+  <details><summary>Em quanto tempo eu volto?</summary><p>Depende da lesão, do seu corpo e da sua rotina. Depois da avaliação explicamos as etapas e o que precisa acontecer para passar de uma à outra.</p></details>
+  <details><summary>Atende pelo meu plano?</summary><p>O atendimento é particular, com recibo. Alguns planos reembolsam: vale consultar o seu antes de vir.</p></details>
+ </div>
+</section>
+
+<section class="chegada" id="agendar">
+ <div class="txt"><h2>A largada é uma mensagem</h2><p>Conte o que você quer voltar a fazer. Pode ser por áudio.</p>
+ <a class="btn" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Trilho%20Fisioterapia%20e%20Movimento%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="final"><svg aria-hidden="true"><use href="#wa"/></svg>Agendar avaliação<span class="sr"> (abre o WhatsApp em nova aba)</span></a></div>
+ <img src="img/corrida-arquibancada.webp" width="1000" height="1529" loading="lazy" alt="Mulher de legging azul descendo uma arquibancada em ritmo de corrida">
+</section>
+</main>
+<div class="xadrez" aria-hidden="true"></div>
+<footer><a class="logo" href="#inicio" aria-label="Trilho, voltar ao início"><span aria-hidden="true">trilh</span><svg aria-hidden="true"><use href="#o"/></svg></a><p>Projeto conceitual criado pela Nex. Trilho Fisioterapia e Movimento é uma marca fictícia.</p></footer>
+<a class="zap" href="https://wa.me/5561984505016?text=Ol%C3%A1%2C%20Nex%21%20Vi%20o%20site%20conceito%20Trilho%20Fisioterapia%20e%20Movimento%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" data-nex-label="fixo"><svg aria-hidden="true"><use href="#wa"/></svg><span class="sr">Agendar avaliação (abre o WhatsApp em nova aba)</span></a>
+
+<script>
+(function(){
+'use strict';
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)'),cel=matchMedia('(max-width:860px)');
+const NS='http://www.w3.org/2000/svg',lim=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+
+/* ---------- menu e selo ---------- */
+const topo=$('.topo'),abre=$('.abre'),nav=$('#menu');
+const aberto=()=>abre.getAttribute('aria-expanded')==='true';
+function menu(on){abre.setAttribute('aria-expanded',on);abre.textContent=on?'Fechar':'Menu';nav.inert=cel.matches&&!on}
+menu(false);cel.addEventListener('change',()=>menu(false));
+abre.onclick=()=>menu(!aberto());
+nav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&aberto()){menu(false);abre.focus()}});
+document.addEventListener('click',e=>{if(aberto()&&!topo.contains(e.target))menu(false)});
+/* no celular o selo fica dentro do painel; no desktop, no canto da foto */
+const selo=$('#concept'),moverSelo=()=>$(cel.matches?'.convite':'.quadro').append(selo);
+moverSelo();cel.addEventListener('change',moverSelo);
+$('button',selo).onclick=()=>{selo.hidden=true};
+
+/* ---------- linha do percurso: um trecho por seção, emendados nas bordas ---------- */
+function curva(p,R){let d='M'+p[0];for(let i=1;i<p.length-1;i++){const[a,b,c]=[p[i-1],p[i],p[i+1]],la=Math.hypot(a[0]-b[0],a[1]-b[1]),lc=Math.hypot(c[0]-b[0],c[1]-b[1]);if(la<1||lc<1)continue;const r=Math.min(R,la/2,lc/2);
+ d+='L'+[mix(b[0],a[0],r/la),mix(b[1],a[1],r/la)]+'Q'+b+' '+[mix(b[0],c[0],r/lc),mix(b[1],c[1],r/lc)]}return d+'L'+p[p.length-1]}
+function novaRota(el){const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('class','rota');s.setAttribute('aria-hidden','true');s.append(p);el.prepend(s);return p}
+const quadro=$('.quadro'),pHero=novaRota(quadro);pHero.style.cssText='fill:var(--pista);stroke:none';
+const trechos=['.falta','.cuidados','.visita','.regras','.duvidas','.chegada'].map(s=>({s,el:$(s),p:novaRota($(s))}));
+function desenhar(){
+ const m=cel.matches,W=document.documentElement.clientWidth,esp=m?10:16,R=m?34:90;
+ /* hero: perspectiva da estrada, do ponto de fuga até a borda do cartão */
+ const f=$('.foto'),fw=f.offsetWidth,fh=f.offsetHeight,v=innerWidth<=600,[iw,ih]=v?[860,1538]:[1600,988],[px,py]=getComputedStyle($('img',f)).objectPosition.split(' ').map(a=>parseFloat(a)/100);
+ const k=Math.max(fw/iw,fh/ih),ox=(fw-iw*k)*px,oy=(fh-ih*k)*py,P=(x,y)=>[ox+x*iw*k,oy+y*ih*k];
+ const[vx,vy]=v?P(.297,.652):P(.5325,.704),[bx]=v?P(.40,1):P(.60,1),H=quadro.offsetHeight+30,X0=quadro.offsetLeft+bx;
+ pHero.setAttribute('d',`M${vx-.5} ${vy}C${vx+(bx-vx)*.1} ${mix(vy,H,.35)} ${bx-esp/2} ${mix(vy,H,.6)} ${bx-esp/2} ${H}H${bx+esp/2}C${bx+esp/2} ${mix(vy,H,.6)} ${vx+(bx-vx)*.3} ${mix(vy,H,.35)} ${vx+1} ${vy}Z`);
+ const km=$('.km0');km.hidden=innerWidth>600&&innerWidth<1180||m&&fh-vy<130;km.style.transform=m?`translate(10px,${mix(vy,fh,.48)}px)`:`translate(${bx-km.offsetWidth-18}px,${mix(vy,H,.62)}px)`;
+ const pad=parseFloat(getComputedStyle($('.falta')).paddingLeft),gE=m?11:pad*.46,gD=W-gE;
+ trechos.forEach(t=>{const b=t.el.getBoundingClientRect(),h=b.height,r=s=>{const e=$(s,t.el);let y=0,x=0,n=e;while(n&&n!==t.el){y+=n.offsetTop;x+=n.offsetLeft;n=n.offsetParent}return{x,y,w:e.offsetWidth,h:e.offsetHeight}};let p;
+  if(t.s==='.falta'){const n=r('.numeros'),a=n.y-(m?34:46),y2=n.y+n.h*(m?.5:.56);
+   p=m?[[X0,-16],[X0,34],[gD,34],[gD,a],[gE,a],[gE,y2],[W*.5,y2],[W*.5,h+4]]:[[X0,-16],[X0,a],[gE,a],[gE,y2],[gD,y2],[gD,h-62],[W*.62,h-62],[W*.62,h+4]]}
+  else if(t.s==='.cuidados'){const n=r('.pilha');p=m?[[W*.5,-2],[W*.5,46],[gD,46],[gD,n.y+n.h/2],[gE,n.y+n.h/2],[gE,h+1]]:[[W*.62,-2],[W*.62,h-60],[gE,h-60],[gE,h+1]]}
+  else if(t.s==='.visita'){
+   if(m)p=[[gE,-1],[gE,h-46],[gD,h-46],[gD,h+1]];
+   else{const o=$('.degraus',t.el),g=parseFloat(getComputedStyle(o).columnGap);p=[[gE,-1]];$$('li',o).forEach((l,i)=>{const q=l.getBoundingClientRect(),y=q.top-b.top+6,x=q.left-b.left;p.push([i?x-g/2:gE,y],[i<3?x+q.width+g/2:gD,y])});p.push([gD,h+1])}}
+  else if(t.s==='.regras')p=[[gD,-1],[gD,h-(m?44:54)],[gE,h-(m?44:54)],[gE,h+1]];
+  else if(t.s==='.duvidas')p=[[gE,-1],[gE,h+1]];
+  else{const c=r('.btn'),y=m?c.y+c.h/2:h-74;p=[[gE,-1],[gE,y],[m?c.x+40:W*.9,y]]}
+  t.p.setAttribute('d',curva(p,t.s==='.visita'&&!m?34:R));t.L=t.p.getTotalLength();t.p.style.strokeDasharray=t.L;t.y0=b.top+scrollY;t.h=h;t.f=-1});
+ rolar()}
+let pY=scrollY,tic=false;
+function rolar(){tic=false;const y=scrollY,vh=innerHeight,alvo=y+vh*.72,fim=y+vh>=document.documentElement.scrollHeight-60;
+ if(Math.abs(y-pY)>6){topo.classList.toggle('some',y>pY&&y>160&&!aberto());pY=y}
+ trechos.forEach(t=>{if(!t.L)return;const f=calmo.matches||fim?1:lim((alvo-t.y0)/(t.h*(t.s==='.visita'?.72:1)),0,1);if(f!==t.f){t.f=f;t.p.style.strokeDashoffset=t.L*(1-f)}})}
+addEventListener('scroll',()=>{if(!tic){tic=true;requestAnimationFrame(rolar)}},{passive:true});
+
+/* ---------- botão fixo do celular: some quando já há um CTA na tela ---------- */
+const vis=new Set(),ioz=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));$('.zap').classList.toggle('on',!vis.size)});
+[$('.hero .btn'),$('.mesa'),$('.chegada'),$('footer')].forEach(e=>ioz.observe(e));
+
+/* ---------- mapa ---------- */
+const CH={correr:{n:'Correr 5 km',m:'correr 5 km',p:[.87,.27],f:'Panturrilha, coxa e quadril, para aguentar passada após passada.',r:'Caminhada e corrida intercaladas, aumentando conforme o corpo responde.'},
+neto:{n:'Brincar com o neto',m:'brincar com o neto',p:[.64,.25],f:'Pernas, costas e braços, com pesos parecidos com os da vida real.',r:'Agachar, levantar do chão e pegar peso, como a brincadeira pede.'},
+pelada:{n:'Voltar à pelada',m:'jogar a pelada',p:[.88,.74],f:'Coxa e quadril firmes, com salto e mudança de direção.',r:'Arrancada, giro e freada. Primeiro na clínica, depois no campo.'},
+dormir:{n:'Dormir sem dor',m:'dormir sem dor',p:[.73,.5],f:'Força e mobilidade de dia, que também contam na hora de deitar.',r:'Posições, travesseiro e uma rotina curta antes de dormir.'}};
+const LA={coluna:{n:'Coluna',m:'a coluna',p:[.1,.5],a:'Vemos como você senta, levanta e se abaixa.',l:'Movimentos leves e ajustes na rotina para acalmar a região.'},
+joelho:{n:'Joelho',m:'o joelho',p:[.13,.84],a:'Vemos seu passo, seu agachamento e como você desce um degrau.',l:'Carga na medida e exercícios que o joelho tolera bem.'},
+ombro:{n:'Ombro',m:'o ombro',p:[.11,.24],a:'Testamos alcance, força e os gestos que incomodam.',l:'Amplitude pequena no começo e jeitos de poupar o ombro no dia.'},
+cirurgia:{n:'Pós-cirurgia',m:'uma cirurgia',p:[.34,.84],a:'Lemos as orientações do cirurgião e o que já está liberado.',l:'Cuidar do inchaço e ganhar movimento dentro do que foi liberado.'},
+outro:{n:'Outro ponto',m:'outra região do corpo',p:[.27,.22],a:'Você conta a história e a gente observa o movimento.',l:'Diminuir o que irrita e manter o que dá para manter.'}};
+const ORD=Object.keys(CH),STOP=[.1,.37,.64,.87],ONDA={correr:[.1,.26,.1,-.2,-.16],neto:[-.12,-.2,.12,.26,.12],pelada:[-.16,-.26,-.06,.24,.14],dormir:[.12,.28,.02,-.26,-.18]};
+const mapa=$('.mapa'),gC=$('#curvas'),rB=$('#r-base'),rP=$('#r-pont'),rF=$('#r-feita'),cor=$('#corredor'),ban=$('#bandeira'),eI=$('.etq.ini'),eF=$('.etq.fim'),lis=$$('.pts li');
+const PAL=[[191,224,245],[221,239,246],[255,248,234],[255,232,160],[255,210,63]],NIV=Array.from({length:14},(_,i)=>.11+i*.088),TOM=NIV.map((_,i)=>{const t=(i+1)/14*4,n=Math.min(3,Math.floor(t));return'rgb('+PAL[n].map((a,k)=>Math.round(mix(a,PAL[n+1][k],t-n)))+')'});
+const cam=TOM.map((c,i)=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill',c);p.setAttribute('stroke','#10243E');p.setAttribute('stroke-opacity','.34');p.setAttribute('stroke-width',i%4===3?'2':'1');gC.append(p);return p});
+const par=STOP.map((s,i)=>{const g=document.createElementNS(NS,'g');g.innerHTML=`<circle r="15" fill="#FFF8EA" stroke="#10243E" stroke-width="3"/><text text-anchor="middle" y="5.500" font-family="Onest,sans-serif" font-weight="700" font-size="15" fill="#10243E">${i+1}</text>`;$('#paradas').append(g);return g});
+let mw=0,mh=0,pts=[],pos=0,est={c:'correr',l:'joelho'},amp=ORD.map(k=>k==='correr'?1:.2),way=null,lug=null,anim=0,passo=-1,usou=false;
+const MOR=[[.3,.42,.15,.34],[.08,.06,.13,.3],[.47,.78,.14,.3],[.06,1,.12,.24]];
+/* curvas de nível de verdade: marching squares sobre um relevo, anéis unidos e suavizados */
+function relevo(){
+ const c=mw<500?9:13,nx=Math.ceil(mw/c)+3,ny=Math.ceil(mh/c)+3,g=new Float32Array(nx*ny),asp=mw/mh;
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){if(!i||!j||i===nx-1||j===ny-1){g[j*nx+i]=-1;continue}
+  const x=(i-1)*c/mw,y=(j-1)*c/mh;let h=.2+.1*Math.sin(x*7.3+1.2)*Math.cos(y*5.1-.6)+.07*Math.sin(x*13+y*9)+.05*Math.cos(y*15-x*6);
+  ORD.forEach((k,n)=>{const p=CH[k].p,dx=(x-p[0])*asp*.8,dy=(y-p[1])*1.05;h+=amp[n]*.86*Math.exp(-(dx*dx+dy*dy+.5*dx*dy)/(.03+.045*amp[n]))});
+  MOR.forEach(m=>{const dx=(x-m[0])*asp*.75,dy=y-m[1];h+=m[3]*Math.exp(-(dx*dx+dy*dy)/(m[2]*m[2]*2.2))});g[j*nx+i]=h}
+ NIV.forEach((v,q)=>{
+  const prox=new Map(),co=new Map(),X=(a,b)=>(v-a)/(b-a);
+  const H=(i,j)=>{const n=j*nx+i,k=2*n;if(!co.has(k))co.set(k,[(i-1+X(g[n],g[n+1]))*c,(j-1)*c]);return k},V=(i,j)=>{const n=j*nx+i,k=2*n+1;if(!co.has(k))co.set(k,[(i-1)*c,(j-1+X(g[n],g[n+nx]))*c]);return k};
+  for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const n=j*nx+i,s=(g[n]>v)*8+(g[n+1]>v)*4+(g[n+nx+1]>v)*2+(g[n+nx]>v)*1;if(!s||s===15)continue;
+   const T=()=>H(i,j),B=()=>H(i,j+1),L=()=>V(i,j),D=()=>V(i+1,j),l=(a,b)=>prox.set(a(),b());
+   /* sentido fixo: terreno alto sempre à direita */
+   switch(s){case 8:l(T,L);break;case 4:l(D,T);break;case 2:l(B,D);break;case 1:l(L,B);break;case 12:l(D,L);break;case 6:l(B,T);break;case 3:l(L,D);break;case 9:l(T,B);break;case 14:l(B,L);break;case 13:l(D,B);break;case 11:l(T,D);break;case 7:l(L,T);break;case 10:l(T,L);l(B,D);break;case 5:l(D,T);l(L,B)}}
+  let d='';while(prox.size){let k=prox.keys().next().value;const r=[];while(prox.has(k)){const n=prox.get(k);prox.delete(k);r.push(co.get(k));k=n}
+   if(r.length<16)continue;const M=(a,b)=>((a[0]+b[0])/2).toFixed(1)+' '+((a[1]+b[1])/2).toFixed(1);d+='M'+M(r[r.length-1],r[0]);for(let i=0;i<r.length;i++)d+='Q'+r[i][0].toFixed(1)+' '+r[i][1].toFixed(1)+' '+M(r[i],r[(i+1)%r.length]);d+='Z'}
+  cam[q].setAttribute('d',d)})}
+function caminho(c,l){const S=LA[l].p,E=CH[c].p,dx=E[0]-S[0],dy=E[1]-S[1],n=Math.hypot(dx,dy),s=S[1]>.45?1:-1,w=[S];ONDA[c].forEach((o,i)=>{const t=(i+1)/6;w.push([lim(S[0]+dx*t+dy/n*o*s*.45,.07,.93),lim(S[1]+dy*t-dx/n*o*s*1.15,.15,.87)])});w.push(E);return w}
+function amostra(way){const w=way.map(p=>[p[0]*mw,p[1]*mh]),o=[];for(let i=0;i<w.length-1;i++){const a=w[i-1]||w[i],b=w[i],c=w[i+1],d=w[i+2]||c;for(let k=0;k<26;k++){const t=k/26,f=n=>.5*(2*b[n]+(c[n]-a[n])*t+(2*a[n]-5*b[n]+4*c[n]-d[n])*t*t+(3*b[n]-a[n]-3*c[n]+d[n])*t*t*t);o.push([f(0),f(1)])}}o.push(w[w.length-1]);
+ let L=0;o.forEach((p,i)=>{if(i)L+=Math.hypot(p[0]-o[i-1][0],p[1]-o[i-1][1]);p[2]=L});o.L=L;return o}
+/* escolhe, para cada placa, o lado que não cobre a trilha, a bandeira nem a outra placa */
+function lugares(w){const o=amostra(w),e=o[o.length-1],s=o[0],obs=o.map(p=>[p[0],p[1],STOP.some(q=>Math.abs(p[2]/o.L-q)<.012)?19:9]);let outra=null;
+ return[[eI,s,[[0,24],[0,-60],[-1,-18],[1,-18],[1,24],[1,-60],[-1,24],[-1,-60]]],[eF,e,[[0,-92],[0,30],[1,-36],[-1,-36],[.6,-92],[-.6,-92],[.6,30],[-.6,30]]]].map(([el,a,c])=>{const W=el.offsetWidth,H=el.offsetHeight;let m=1e9,b;
+  c.forEach(([x,y],n)=>{const X=lim(a[0]-W/2+x*(W/2+28),10,mw-W-10),Y=lim(a[1]+y,10,mh-H-10);let v=n*.5;const hit=(x,y,r)=>x>X-r&&x<X+W+r&&y>Y-r&&y<Y+H+r;obs.forEach(q=>{if(hit(...q))v+=q[2]>10?30:8});
+   for(let h=0;h<48;h+=8){if(hit(e[0]+3,e[1]-h,4))v+=20;if(h>20&&hit(e[0]+30,e[1]-h,4))v+=20}if(hit(e[0],e[1],23))v+=40;
+   if(outra&&X<outra[0]+outra[2]+8&&X+W+8>outra[0]&&Y<outra[1]+outra[3]+8&&Y+H+8>outra[1])v+=200;if(v<m){m=v;b=[X,Y,W,H]}});outra=b;return[b[0]-a[0],b[1]-a[1]]})}
+function trilha(){pts=amostra(way);const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');rB.setAttribute('d',d);rP.setAttribute('d',d);
+ par.forEach((g,i)=>{const p=em(STOP[i]);g.setAttribute('transform',`translate(${p[0]} ${p[1]})`)});
+ const e=pts[pts.length-1],s=pts[0];ban.setAttribute('transform',`translate(${e[0]} ${e[1]})`);
+ [[eI,s],[eF,e]].forEach(([el,a],i)=>el.style.transform=`translate(${a[0]+lug[i][0]}px,${a[1]+lug[i][1]}px)`)}
+function em(t){const a=t*pts.L;let i=1;while(i<pts.length-1&&pts[i][2]<a)i++;const p=pts[i-1],q=pts[i],f=lim((a-p[2])/((q[2]-p[2])||1),0,1);return[mix(p[0],q[0],f),mix(p[1],q[1],f),i]}
+function por(t){pos=t;const p=em(t);cor.setAttribute('transform',`translate(${p[0]} ${p[1]})`);rF.setAttribute('d','M'+pts.slice(0,p[2]).map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L')+'L'+p[0]+' '+p[1]);
+ let n=0;STOP.forEach((s,i)=>{if(t>=s-.004)n=i});if(n!==passo){passo=n;lis.forEach((l,i)=>{l.className=i===n?'ja':i<n?'foi':'';const b=$('button',l);i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});par.forEach((g,i)=>$('circle',g).setAttribute('fill',i<=n?'#FF5B2E':'#FFF8EA'))}}
+function medir(){mw=mapa.clientWidth;mh=mapa.clientHeight;way=caminho(est.c,est.l);lug=lugares(way);relevo();trilha();por(pos)}
+function textos(){const c=CH[est.c],l=LA[est.l];[l.a,l.l,c.f,c.r].forEach((t,i)=>$('p',lis[i]).textContent=t);$('.placa',eI).textContent=l.n;$('.placa',eF).textContent=c.n;
+ const ped=`Olá, Trilho! Quero voltar a ${c.m}. Meu ponto de partida é ${l.m}. Podemos agendar uma avaliação?`;
+ $('#enviar').href='https://wa.me/5561984505016?text='+encodeURIComponent(`Olá, Nex! Vi o site conceito Trilho Fisioterapia e Movimento e quero um site assim para o meu negócio. No meu site, o pedido do cliente chegaria assim: “${ped}”`)}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function ir(a,dur){cancelAnimationFrame(anim);if(calmo.matches)return por(a);const de=pos,t0=performance.now();(function q(){const t=lim((performance.now()-t0)/dur,0,1);por(mix(de,a,t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2));if(t<1)anim=requestAnimationFrame(q)})()}
+function montar(){textos();cancelAnimationFrame(anim);const w0=way,w1=caminho(est.c,est.l),l0=lug,l1=lugares(w1),a0=amp.slice(),a1=ORD.map(k=>k===est.c?1:.2),p0=pos,muda=a0.some((a,i)=>Math.abs(a-a1[i])>.01);
+ if(calmo.matches){way=w1;lug=l1;amp=a1;relevo();trilha();return por(1)}
+ const t0=performance.now();(function q(){const t=lim((performance.now()-t0)/800,0,1),e=ease(t);lug=l0.map((p,i)=>[mix(p[0],l1[i][0],e),mix(p[1],l1[i][1],e)]);way=w0.map((p,i)=>[mix(p[0],w1[i][0],e),mix(p[1],w1[i][1],e)]);if(muda){amp=a0.map((a,i)=>mix(a,a1[i],e));relevo()}trilha();por(p0*(1-e));if(t<1)anim=requestAnimationFrame(q);else ir(1,3900)})()}
+function escolher(k,v,origem){est[k==='chegada'?'c':'l']=v;$(`input[name=${k}][value=${v}]`).checked=true;usou=true;montar();$('#aviso').textContent=`Percurso de ${LA[est.l].n} até ${CH[est.c].n} atualizado.`;window.NexMetrics&&NexMetrics.track('simulador_uso',{chegada:est.c,largada:est.l,origem})}
+$$('.ops input').forEach(i=>i.addEventListener('change',()=>escolher(i.name,i.value,'mapa')));
+$$('[data-chegada]').forEach(a=>a.addEventListener('click',()=>escolher('chegada',a.dataset.chegada,'atalho')));
+$$('[data-largada]').forEach(a=>a.addEventListener('click',()=>escolher('largada',a.dataset.largada,'atalho')));
+lis.forEach((l,i)=>$('button',l).onclick=()=>{usou=true;ir(STOP[i],900)});
+textos();medir();if(calmo.matches)por(1);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(!usou)ir(1,4200)}},{threshold:.6}).observe(mapa);
+desenhar();
+let ult='';const refaz=()=>{const k=innerWidth+'x'+document.documentElement.scrollHeight+'x'+quadro.offsetHeight;if(k!==ult){ult=k;desenhar();if(mw!==mapa.clientWidth||mh!==mapa.clientHeight)medir()}};
+new ResizeObserver(refaz).observe(document.body);addEventListener('resize',refaz);
+document.fonts&&document.fonts.ready.then(()=>{desenhar();lug=lugares(way);trilha();por(pos)});
+})();
+</script>
+<script>window.NEX_METRICS={site:'trilho-fisioterapia',gtm:'',ga4:'',metaPixel:'',links:[]};</script><script src="nex-metrics.js" data-nex-metrics defer></script>
+</body>
+</html>
